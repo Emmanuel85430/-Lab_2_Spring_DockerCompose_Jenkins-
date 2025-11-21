@@ -5,10 +5,10 @@ version: '3.3'
 services:
   # spring service
   app:
-    image: mezghichamsdata2025:v1
+    image: amselr
     ports:
       - "8082:8082"
-    container_name: mezghich_amsdata_2025_cont
+    container_name: amselr_cont
     depends_on:
       - db
     restart: always
@@ -17,14 +17,14 @@ services:
       SPRING_DATASOURCE_USERNAME: sip
       SPRING_DATASOURCE_PASSWORD: sip-ac2024
     networks:
-      - mezghich_net
+      - elr_net
 
   # Database Service (Mysql)
   db:
     image: mysql:latest
-    container_name: mysql_mezghich_cont
+    container_name: mysql_elr_cont
     volumes:
-      - mezghich_db_ams_vol:/var/lib/mysql
+      - elr_db_ams_vol:/var/lib/mysql
     restart: always
     environment:
       MYSQL_DATABASE: dbams2024
@@ -32,12 +32,12 @@ services:
       MYSQL_PASSWORD: sip-ac2024
       MYSQL_ROOT_PASSWORD: root
     networks:
-      - mezghich_net
+      - elr_net
 
   # phpmyadmin Service
   phpmyadmin:
     image: phpmyadmin
-    container_name: pmadmin_mezghich_cont
+    container_name: pmadmin_elr_cont
     depends_on:
       - db
     restart: always
@@ -46,13 +46,13 @@ services:
     environment:
       - PMA_ARBITRARY=1
     networks:
-      - mezghich_net
+      - elr_net
 
 # Dec
 volumes:
-  mezghich_db_ams_vol:
+  elr_db_ams_vol:
 
 networks:
-  mezghich_net:
+  elr_net:
 
 
