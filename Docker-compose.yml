@@ -7,7 +7,7 @@ services:
   app:
     image: amselr
     ports:
-      - "8093:8093"
+      - "8193:8193"
     container_name: amselr_cont
     depends_on:
       - db
